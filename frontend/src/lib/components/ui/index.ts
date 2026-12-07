@@ -9,3 +9,6 @@ export { default as Switch } from "./Switch.svelte";
 export { default as Textarea } from "./Textarea.svelte";
 export { default as Tooltip } from "./Tooltip.svelte";
 export { default as Avatar } from "./Avatar.svelte";
+export { default as Alert } from "./Alert.svelte";
+export { default as TextField } from "./TextField.svelte";
+export { default as SelectField } from "./SelectField.svelte";

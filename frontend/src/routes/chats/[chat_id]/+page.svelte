@@ -2,7 +2,7 @@
   import { createInfiniteQuery, createMutation, createQuery, useQueryClient } from "@tanstack/svelte-query";
   import { page } from "$app/state";
   import { MessageCircle } from "@lucide/svelte";
-  import { Button, Loader } from "$lib/components/ui";
+  import { Alert, Button, Loader } from "$lib/components/ui";
   import { appendMessage, updateLastMessage } from "$lib/queries/messenger/cache.ts";
   import { ApiError } from "$lib/api/client";
   import { getChat, sendMessage } from "$lib/api/chats";
@@ -96,7 +96,7 @@
 {#if chatQuery.isPending}
   <div class="flex h-full items-center justify-center gap-(--space-1)">
     <Loader size="md" />
-    <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Loading chat…</span>
+    <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Loading chat...</span>
   </div>
 {:else if chatQuery.isError}
   <div class="flex h-full flex-col items-center justify-center gap-(--space-1) px-(--space-4) text-center">
@@ -113,7 +113,7 @@
       {#if messagesQuery.isPending}
         <div class="flex h-full items-center justify-center gap-(--space-1)">
           <Loader size="sm" />
-          <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Loading messages…</span>
+          <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Loading messages...</span>
         </div>
       {:else if messagesQuery.isError}
         <div class="flex h-full flex-col items-center justify-center gap-(--space-1) px-(--space-4) text-center">
@@ -148,12 +148,7 @@
     {/if}
 
     {#if sendError}
-      <p
-        role="alert"
-        class="border-t border-(color:--color-border-error) bg-(--color-background-error-subtle) px-(--space-2) py-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)"
-      >
-        {sendError}
-      </p>
+      <Alert variant="error" class="rounded-none border-x-0 border-b-0 px-(--space-2)">{sendError}</Alert>
     {/if}
 
     <MessageComposer onSend={handleSend} disabled={sendMutation.isPending} />

@@ -66,7 +66,7 @@
             Back to chats
           </a>
           <Button variant="secondary" disabled={signingOut} onclick={handleSignout}>
-            {signingOut ? "Signing out…" : "Sign out"}
+            {signingOut ? "Signing out..." : "Sign out"}
           </Button>
         </div>
       </header>

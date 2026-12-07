@@ -48,7 +48,7 @@
 >
   <Textarea
     bind:value
-    placeholder="Write a message…"
+    placeholder="Write a message..."
     rows={1}
     disabled={disabled || sending}
     class="max-h-40 min-h-10 resize-none py-(--space-05)"

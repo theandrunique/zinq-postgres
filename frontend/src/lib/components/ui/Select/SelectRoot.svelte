@@ -9,8 +9,22 @@
     onValueChange?: (value: string) => void;
     placeholder?: string;
     items: { value: string; label: string; disabled?: boolean }[];
+    id?: string;
+    invalid?: boolean;
+    describedBy?: string;
+    class?: string;
   };
-  let { value = $bindable(), items, placeholder, type = "single", ...rest }: Props = $props();
+  let {
+    value = $bindable(),
+    items,
+    placeholder,
+    type = "single",
+    id,
+    invalid = false,
+    describedBy,
+    class: className = "",
+    ...rest
+  }: Props = $props();
 
   let triggerClasses = $derived(
     cn(
@@ -24,6 +38,8 @@
       "data-[state=open]:[&_svg]:rotate-180",
       "disabled:cursor-not-allowed disabled:bg-(--select-trigger-background-disabled) disabled:opacity-(--select-trigger-opacity-disabled)",
       "data-[placeholder]:font-(weight:--input-font-weight-placeholder) data-[placeholder]:text-(--select-trigger-text-placeholder)",
+      "aria-invalid:border-(color:--select-trigger-border-error)",
+      className,
     ),
   );
 
@@ -48,7 +64,7 @@
 </script>
 
 <Select.Root bind:value {items} {type} {...rest}>
-  <Select.Trigger class={triggerClasses}>
+  <Select.Trigger class={triggerClasses} {id} aria-invalid={invalid} aria-describedby={describedBy}>
     <Select.Value {placeholder} />
     <span class="shrink-0 text-(--select-trigger-fill) transition-transform duration-(--duration-slow)">
       <ChevronDown class="h-(--button-icon-size) w-(--button-icon-size)" />

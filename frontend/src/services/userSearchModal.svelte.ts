@@ -1,13 +1,17 @@
-let isOpen = $state(false);
+const status = $state<{
+  isOpen: boolean;
+}>({
+  isOpen: false,
+});
 
 export const userSearchModal = {
-  get isOpen() {
-    return isOpen;
+  get status() {
+    return status;
   },
   open() {
-    isOpen = true;
+    status.isOpen = true;
   },
   close() {
-    isOpen = false;
+    status.isOpen = false;
   },
 };

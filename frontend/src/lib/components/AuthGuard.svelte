@@ -76,7 +76,7 @@
     class="flex min-h-screen items-center justify-center gap-(--space-1) bg-(--color-background-body) px-(--space-4)"
   >
     <Loader size="sm" />
-    <p class="text-(length:--font-size-sm) text-(--color-text-muted)">Checking authentication…</p>
+    <p class="text-(length:--font-size-sm) text-(--color-text-muted)">Checking authentication...</p>
   </div>
 {:else}
   {@render children()}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { createMutation, useQueryClient } from "@tanstack/svelte-query";
   import { X } from "@lucide/svelte";
-  import { Avatar, Button, Dialog, Input } from "$lib/components/ui";
+  import { Alert, Avatar, Button, Dialog, TextField } from "$lib/components/ui";
   import { createChat } from "$lib/api/chats";
   import { ApiError } from "$lib/api/client";
   import { auth } from "$lib/auth.svelte.ts";
@@ -77,20 +77,12 @@
       <Dialog.Title>New chat</Dialog.Title>
 
       <form class="flex flex-col gap-(--space-1)" onsubmit={handleSubmit}>
-        <div>
-          <label
-            for="create-chat-name"
-            class="mb-(--space-05) block text-(length:--font-size-sm) font-medium text-(--color-text-base)"
-          >
-            Name
-          </label>
-          <Input
-            id="create-chat-name"
-            bind:value={chatCreateModal.name}
-            placeholder="For example, Project Zinq"
-            autocomplete="off"
-          />
-        </div>
+        <TextField
+          label="Name"
+          bind:value={chatCreateModal.name}
+          placeholder="For example, Project Zinq"
+          autocomplete="off"
+        />
 
         <div>
           <label
@@ -143,7 +135,7 @@
             id="create-chat-members"
             bind:query={chatCreateModal.query}
             {excludeIds}
-            placeholder="Search by username…"
+            placeholder="Search by username..."
             onSelect={handleSelect}
           />
 
@@ -153,18 +145,13 @@
         </div>
 
         {#if error}
-          <p
-            role="alert"
-            class="rounded-(--radius-md) border-(length:--border-width-default) border-(color:--color-border-error) bg-(--color-background-error-subtle) px-(--space-1) py-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)"
-          >
-            {error}
-          </p>
+          <Alert variant="error">{error}</Alert>
         {/if}
 
         <div class="mt-(--space-1) flex justify-end gap-(--space-1)">
           <Button type="button" variant="secondary" onclick={() => chatCreateModal.close()}>Cancel</Button>
           <Button type="submit" disabled={mutation.isPending}>
-            {mutation.isPending ? "Creating…" : "Create"}
+            {mutation.isPending ? "Creating..." : "Create"}
           </Button>
         </div>
       </form>

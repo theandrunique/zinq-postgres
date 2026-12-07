@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { AuthError, auth } from "$lib/auth.svelte.ts";
-  import { Button, Input } from "$lib/components/ui/index.ts";
+  import { Alert, Button, TextField } from "$lib/components/ui/index.ts";
 
   let username = $state("");
   let display_name = $state("");
@@ -50,107 +50,56 @@
       </p>
 
       <form class="mt-(--space-2) flex flex-col gap-(--space-1)" onsubmit={handleSubmit}>
-        <div>
-          <label
-            for="username"
-            class="mb-(--space-05) block text-(length:--font-size-sm) font-medium text-(--color-text-base)"
-          >
-            Username
-          </label>
-          <Input
-            id="username"
-            name="username"
-            type="text"
-            autocomplete="username"
-            required
-            aria-invalid={Boolean(fieldErrors.username?.[0])}
-            bind:value={username}
-          />
-          {#if fieldErrors.username?.[0]}
-            <p class="mt-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)">
-              {fieldErrors.username[0]}
-            </p>
-          {/if}
-        </div>
+        <TextField
+          label="Username"
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          required
+          errors={fieldErrors.username}
+          bind:value={username}
+        />
 
-        <div>
-          <label
-            for="display_name"
-            class="mb-(--space-05) block text-(length:--font-size-sm) font-medium text-(--color-text-base)"
-          >
-            Display name
-          </label>
-          <Input
-            id="display_name"
-            name="display_name"
-            type="text"
-            autocomplete="name"
-            required
-            aria-invalid={Boolean(fieldErrors.display_name?.[0])}
-            bind:value={display_name}
-          />
-          {#if fieldErrors.display_name?.[0]}
-            <p class="mt-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)">
-              {fieldErrors.display_name[0]}
-            </p>
-          {/if}
-        </div>
+        <TextField
+          label="Display name"
+          id="display_name"
+          name="display_name"
+          type="text"
+          autocomplete="name"
+          required
+          errors={fieldErrors.display_name}
+          bind:value={display_name}
+        />
 
-        <div>
-          <label
-            for="email"
-            class="mb-(--space-05) block text-(length:--font-size-sm) font-medium text-(--color-text-base)"
-          >
-            Email
-          </label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            aria-invalid={Boolean(fieldErrors.email?.[0])}
-            bind:value={email}
-          />
-          {#if fieldErrors.email?.[0]}
-            <p class="mt-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)">{fieldErrors.email[0]}</p>
-          {/if}
-        </div>
+        <TextField
+          label="Email"
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          errors={fieldErrors.email}
+          bind:value={email}
+        />
 
-        <div>
-          <label
-            for="password"
-            class="mb-(--space-05) block text-(length:--font-size-sm) font-medium text-(--color-text-base)"
-          >
-            Password
-          </label>
-          <Input
-            id="password"
-            name="password"
-            type="password"
-            autocomplete="new-password"
-            required
-            aria-invalid={Boolean(fieldErrors.password?.[0])}
-            bind:value={password}
-          />
-          {#if fieldErrors.password?.[0]}
-            <p class="mt-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)">
-              {fieldErrors.password[0]}
-            </p>
-          {/if}
-        </div>
+        <TextField
+          label="Password"
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          required
+          errors={fieldErrors.password}
+          bind:value={password}
+        />
 
         {#if error}
-          <p
-            role="alert"
-            class="rounded-(--radius-md) border-(length:--border-width-default) border-(color:--color-border-error) bg-(--color-background-error-subtle) px-(--space-1) py-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)"
-          >
-            {error}
-          </p>
+          <Alert variant="error">{error}</Alert>
         {/if}
 
         <Button type="submit" disabled={submitting} class="w-full">
-          {submitting ? "Creating account…" : "Create account"}
+          {submitting ? "Creating account..." : "Create account"}
         </Button>
       </form>
 

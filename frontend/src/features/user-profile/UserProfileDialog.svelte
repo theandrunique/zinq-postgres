@@ -5,20 +5,18 @@
   import { MessageCircle } from "@lucide/svelte";
   import { getDmChat } from "$lib/api/users";
   import { ApiError } from "$lib/api/client";
-  import { auth } from "$lib/auth.svelte.ts";
-  import { Avatar, Button, Dialog, Loader } from "$lib/components/ui";
+  import { Alert, Avatar, Button, Dialog, Loader } from "$lib/components/ui";
   import { upsertChat } from "$lib/queries/messenger/cache.ts";
   import { chatKeys } from "$lib/queries/messenger/query-keys.ts";
   import { userQueryOptions } from "$lib/queries/users/queries.ts";
   import { userProfileModal } from "$services/userProfileModal.svelte.ts";
 
   const queryClient = useQueryClient();
-  const currentUserId = $derived(auth.user?.profile.id ?? "");
-  const userId = $derived(userProfileModal.userId ?? "");
+  const modalStatus = $derived(userProfileModal.status);
 
   const userQuery = createQuery(() => ({
-    ...userQueryOptions(userId),
-    enabled: userProfileModal.isOpen && userId.length > 0,
+    ...userQueryOptions(modalStatus.userId ?? ""),
+    enabled: modalStatus.isOpen && modalStatus.userId !== null,
   }));
 
   let actionError = $state<string | null>(null);
@@ -34,7 +32,6 @@
   }));
 
   let user = $derived(userQuery.data ?? null);
-  let isSelf = $derived(user !== null && user.id === currentUserId);
 
   let initials = $derived(
     (user?.display_name || user?.username || "")
@@ -75,7 +72,7 @@
 </script>
 
 <Dialog.Root
-  bind:open={() => userProfileModal.isOpen, () => userProfileModal.close()}
+  bind:open={() => modalStatus.isOpen, () => userProfileModal.close()}
   onOpenChange={(value) => !value && reset()}
 >
   <Dialog.Portal>
@@ -86,7 +83,7 @@
       {#if userQuery.isPending}
         <div class="flex items-center gap-2 py-(--space-2)">
           <Loader size="sm" />
-          <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Loading profile…</span>
+          <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Loading profile...</span>
         </div>
       {:else if userQuery.isError}
         <div class="flex flex-col items-start gap-(--space-1) py-(--space-1)">
@@ -118,20 +115,13 @@
           <p class="text-(length:--font-size-xs) text-(--color-text-subtle)">Member since {memberSince}</p>
 
           {#if actionError}
-            <p
-              role="alert"
-              class="rounded-(--radius-md) border-(length:--border-width-default) border-(color:--color-border-error) bg-(--color-background-error-subtle) px-(--space-1) py-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)"
-            >
-              {actionError}
-            </p>
+            <Alert variant="error">{actionError}</Alert>
           {/if}
 
           <Button class="w-full" disabled={dmMutation.isPending} onclick={startChat}>
             <MessageCircle class="h-4 w-4" />
             {#if dmMutation.isPending}
-              Opening…
-            {:else if isSelf}
-              Open Saved Messages
+              Opening...
             {:else}
               Send message
             {/if}

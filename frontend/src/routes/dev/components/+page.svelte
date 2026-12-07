@@ -2,6 +2,7 @@
   import { resolve } from "$app/paths";
   import { Plus, Settings, Trash2 } from "@lucide/svelte";
   import {
+    Alert,
     Avatar,
     Button,
     Dialog,
@@ -9,9 +10,11 @@
     Input,
     Loader,
     Select,
+    SelectField,
     Slider,
     Switch,
     Textarea,
+    TextField,
     Tooltip,
   } from "$lib/components/ui/index.ts";
 
@@ -19,12 +22,15 @@
     { id: "foundations", label: "Foundations" },
     { id: "button", label: "Button" },
     { id: "input", label: "Input" },
+    { id: "text-field", label: "TextField" },
     { id: "textarea", label: "Textarea" },
     { id: "select", label: "Select" },
+    { id: "select-field", label: "SelectField" },
     { id: "switch", label: "Switch" },
     { id: "slider", label: "Slider" },
     { id: "avatar", label: "Avatar" },
     { id: "loader", label: "Loader" },
+    { id: "alert", label: "Alert" },
     { id: "tooltip", label: "Tooltip" },
     { id: "dialog", label: "Dialog" },
     { id: "dropdown-menu", label: "DropdownMenu" },
@@ -154,6 +160,7 @@
 
   let selectEmpty = $state<string | undefined>(undefined);
   let selectValue = $state("designer");
+  let selectFieldValue = $state("");
 
   let switchBasic = $state(false);
   let switchChecked = $state(true);
@@ -243,7 +250,7 @@
                       {token}
                     </p>
                     <p class="font-mono text-(length:--font-size-xs) break-all text-(--color-text-subtle)">
-                      {computed[token] ?? "…"}
+                      {computed[token] ?? "..."}
                     </p>
                   </div>
                 {/each}
@@ -290,7 +297,7 @@
                 >
                   <span style={`font-size: var(${token})`}>Zinq UI</span>
                   <span class="font-mono text-(length:--font-size-xs) text-(--color-text-muted)">
-                    {token}: {computed[token] ?? "…"}
+                    {token}: {computed[token] ?? "..."}
                   </span>
                 </div>
               {/each}
@@ -313,7 +320,7 @@
                     style={`width: var(${token})`}
                   ></div>
                   <span class="font-mono text-(length:--font-size-xs) text-(--color-text-subtle)">
-                    {computed[token] ?? "…"}
+                    {computed[token] ?? "..."}
                   </span>
                 </div>
               {/each}
@@ -430,6 +437,32 @@
         </div>
       </section>
 
+      <section id="text-field" class="scroll-mt-(--space-3)">
+        <h2 class="text-(length:--font-size-lg) font-semibold">TextField</h2>
+        <p class="mt-(--space-05) text-(length:--font-size-sm) text-(--color-text-muted)">
+          Input with a label and optional validation errors.
+        </p>
+
+        <div class="mt-(--space-2) grid gap-(--space-2) sm:grid-cols-2">
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>default</p>
+            <TextField label="Email" type="email" placeholder="name@example.com" />
+          </div>
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>errors</p>
+            <TextField
+              label="Username"
+              value="ab"
+              errors={["Username is too short.", "Only letters and digits are allowed."]}
+            />
+          </div>
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>disabled</p>
+            <TextField label="Display name" placeholder="Disabled" disabled />
+          </div>
+        </div>
+      </section>
+
       <section id="textarea" class="scroll-mt-(--space-3)">
         <h2 class="text-(length:--font-size-lg) font-semibold">Textarea</h2>
         <p class="mt-(--space-05) text-(length:--font-size-sm) text-(--color-text-muted)">Multiline input field.</p>
@@ -480,6 +513,29 @@
             <p class="mt-(--space-05) text-(length:--font-size-xs) text-(--color-text-subtle)">
               The list contains an unavailable item.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="select-field" class="scroll-mt-(--space-3)">
+        <h2 class="text-(length:--font-size-lg) font-semibold">SelectField</h2>
+        <p class="mt-(--space-05) text-(length:--font-size-sm) text-(--color-text-muted)">
+          Select with a label and optional validation errors.
+        </p>
+
+        <div class="mt-(--space-2) grid gap-(--space-2) sm:grid-cols-2">
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>default</p>
+            <SelectField label="Role" items={roles} placeholder="Select a role" bind:value={selectFieldValue} />
+          </div>
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>errors</p>
+            <SelectField
+              label="Role"
+              items={roles}
+              placeholder="Select a role"
+              errors={["Select a role to continue."]}
+            />
           </div>
         </div>
       </section>
@@ -582,6 +638,43 @@
           <div class={demoCardClass}>
             <p class={demoLabelClass}>size="lg"</p>
             <Loader size="lg" />
+          </div>
+        </div>
+      </section>
+
+      <section id="alert" class="scroll-mt-(--space-3)">
+        <h2 class="text-(length:--font-size-lg) font-semibold">Alert</h2>
+        <p class="mt-(--space-05) text-(length:--font-size-sm) text-(--color-text-muted)">Inline status messages.</p>
+
+        <div class="mt-(--space-2) grid gap-(--space-2) sm:grid-cols-2">
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>variant="error"</p>
+            <Alert variant="error">Couldn't start the chat. Please try again.</Alert>
+          </div>
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>variant="warning"</p>
+            <Alert variant="warning">Your subscription expires in 3 days.</Alert>
+          </div>
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>variant="info"</p>
+            <Alert variant="info">Your export is being prepared.</Alert>
+          </div>
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>variant="success"</p>
+            <Alert variant="success">Your changes have been saved.</Alert>
+          </div>
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>title + children</p>
+            <Alert variant="warning" title="Heads up">Your session will expire in 5 minutes.</Alert>
+          </div>
+          <div class={demoCardClass}>
+            <p class={demoLabelClass}>children with action</p>
+            <Alert variant="info" title="Update available">
+              <div class="flex items-center justify-between gap-(--space-1)">
+                <span>A new version is ready to install.</span>
+                <Button variant="secondary">Update</Button>
+              </div>
+            </Alert>
           </div>
         </div>
       </section>

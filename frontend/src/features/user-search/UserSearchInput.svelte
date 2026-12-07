@@ -19,7 +19,7 @@
     id,
     query = $bindable(""),
     excludeIds = [],
-    placeholder = "Search by username…",
+    placeholder = "Search by username...",
     disabled = false,
     autofocus = false,
     onSelect,
@@ -176,7 +176,7 @@
       {:else if results.length === 0 && (resultsQuery.isPending || resultsQuery.isFetching || isStale)}
         <div class="flex items-center gap-2 px-(--menu-item-padding-x) py-(--menu-item-padding-y)">
           <Loader size="sm" />
-          <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Searching…</span>
+          <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Searching...</span>
         </div>
       {:else if results.length === 0}
         <p

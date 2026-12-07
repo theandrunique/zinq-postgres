@@ -108,7 +108,7 @@
     {#if chatsQuery.isPending}
       <div class="flex items-center justify-center gap-(--space-1) py-(--space-4)">
         <Loader size="sm" />
-        <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Loading chats…</span>
+        <span class="text-(length:--font-size-sm) text-(--color-text-muted)">Loading chats...</span>
       </div>
     {:else if chatsQuery.isError}
       <div class="flex flex-col items-center gap-(--space-1) px-(--space-2) py-(--space-4) text-center">

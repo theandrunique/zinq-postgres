@@ -4,6 +4,29 @@
    ========================================================================== */
 
 :root {
+  /* ===== Alert =========================================================== */
+  --alert-padding-x: var(--space-1);
+  --alert-padding-y: var(--space-05);
+  --alert-radius: var(--radius-md);
+  --alert-border-width: var(--border-width-default);
+  --alert-gap: var(--space-05);
+  --alert-gap-content: 0.125rem;
+  --alert-font-size: var(--font-size-sm);
+  --alert-title-font-weight: var(--font-weight-semibold);
+  --alert-icon-size: var(--size-icon-default);
+  --alert-border-error: var(--color-border-error);
+  --alert-background-error: var(--color-background-error-subtle);
+  --alert-text-error: var(--color-text-error);
+  --alert-border-warn: var(--color-border-warn);
+  --alert-background-warn: var(--color-background-warn-subtle);
+  --alert-text-warn: var(--color-text-warn);
+  --alert-border-info: var(--color-border-info);
+  --alert-background-info: var(--color-background-info-subtle);
+  --alert-text-info: var(--color-text-info);
+  --alert-border-success: var(--color-border-success);
+  --alert-background-success: var(--color-background-success-subtle);
+  --alert-text-success: var(--color-text-success);
+
   /* ===== Button ========================================================== */
   --button-height: var(--size-button-default);
   --button-padding-x: var(--space-1);
@@ -170,7 +193,18 @@
   --select-trigger-border-hover: var(--input-border-hover);
   --select-trigger-border-focus: var(--input-border-focus);
   --select-trigger-border-open: var(--input-border-focus);
+  --select-trigger-border-error: var(--input-border-error);
   --select-trigger-text: var(--input-text);
   --select-trigger-text-placeholder: var(--input-text-placeholder);
   --select-trigger-fill: var(--input-fill);
+
+  /* ===== Field (TextField + SelectField) ================================= */
+  --field-gap: var(--space-05);
+  --field-label-font-size: var(--font-size-sm);
+  --field-label-font-weight: var(--font-weight-medium);
+  --field-label-color: var(--color-text-base);
+  --field-error-gap: 0.125rem;
+  --field-error-font-size: var(--font-size-sm);
+  --field-error-font-weight: var(--font-weight-medium);
+  --field-error-color: var(--color-text-error);
 }

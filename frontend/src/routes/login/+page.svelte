@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { AuthError, auth } from "$lib/auth.svelte.ts";
-  import { Button, Input } from "$lib/components/ui/index.ts";
+  import { Alert, Button, TextField } from "$lib/components/ui/index.ts";
 
   let username = $state("");
   let password = $state("");
@@ -52,63 +52,44 @@
       </p>
 
       <form class="mt-(--space-2) flex flex-col gap-(--space-1)" onsubmit={handleSubmit}>
-        <div>
-          <label
-            for="username"
-            class="mb-(--space-05) block text-(length:--font-size-sm) font-medium text-(--color-text-base)"
-          >
-            Username
-          </label>
-          <Input id="username" name="username" type="text" autocomplete="username" required bind:value={username} />
-        </div>
+        <TextField
+          label="Username"
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          required
+          bind:value={username}
+        />
 
-        <div>
-          <label
-            for="password"
-            class="mb-(--space-05) block text-(length:--font-size-sm) font-medium text-(--color-text-base)"
-          >
-            Password
-          </label>
-          <Input
-            id="password"
-            name="password"
-            type="password"
-            autocomplete="current-password"
-            required
-            bind:value={password}
-          />
-        </div>
+        <TextField
+          label="Password"
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          bind:value={password}
+        />
 
         {#if showTotp}
-          <div>
-            <label
-              for="totp"
-              class="mb-(--space-05) block text-(length:--font-size-sm) font-medium text-(--color-text-base)"
-            >
-              Verification code
-            </label>
-            <Input
-              id="totp"
-              name="totp"
-              type="text"
-              autocomplete="one-time-code"
-              inputmode="numeric"
-              bind:value={totp}
-            />
-          </div>
+          <TextField
+            label="Verification code"
+            id="totp"
+            name="totp"
+            type="text"
+            autocomplete="one-time-code"
+            inputmode="numeric"
+            bind:value={totp}
+          />
         {/if}
 
         {#if error}
-          <p
-            role="alert"
-            class="rounded-(--radius-md) border-(length:--border-width-default) border-(color:--color-border-error) bg-(--color-background-error-subtle) px-(--space-1) py-(--space-05) text-(length:--font-size-sm) text-(--color-text-error)"
-          >
-            {error}
-          </p>
+          <Alert variant="error">{error}</Alert>
         {/if}
 
         <Button type="submit" disabled={submitting} class="w-full">
-          {submitting ? "Signing in…" : "Sign in"}
+          {submitting ? "Signing in..." : "Sign in"}
         </Button>
       </form>
 
